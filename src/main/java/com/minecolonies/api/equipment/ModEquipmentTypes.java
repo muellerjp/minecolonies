@@ -104,7 +104,7 @@ public class ModEquipmentTypes
         crossbow = register("crossbow",
             builder -> builder.setDisplayName(Component.translatable(ToolTranslationConstants.TOOL_TYPE_CROSSBOW))
                 .setIsEquipment((itemStack, equipmentType) -> itemStack.getItem() instanceof CrossbowItem)
-                .setEquipmentLevel((itemStack, equipmentType) -> durabilityBasedLevel(itemStack, Items.CROSSBOW.getMaxDamage(itemStack)))
+                .setEquipmentLevel((itemStack, equipmentType) -> Compatibility.getItemLevel(itemStack))
                 .build());
 
         fishing_rod = register("rod",
@@ -164,7 +164,7 @@ public class ModEquipmentTypes
         spear = register("spear",
           builder -> builder.setDisplayName(Component.translatable(ToolTranslationConstants.TOOL_TYPE_SPEAR))
                       .setIsEquipment((itemStack, equipmentType) -> itemStack.is(ModItems.spear))
-                      .setEquipmentLevel((itemStack, equipmentType) -> durabilityBasedLevel(itemStack, ModItems.spear.getMaxDamage(itemStack)))
+                      .setEquipmentLevel((itemStack, equipmentType) -> Compatibility.getItemLevel(itemStack))
                   .build());
 
     }
@@ -233,18 +233,22 @@ public class ModEquipmentTypes
     @SuppressWarnings("null")
     public static void initRegisterEquipmentTiers()
     {
-        int bowRef    = 0;
-        int rodRef    = 0;
-        int shearsRef = 0;
-        int shieldRef = 0;
-        int flintRef  = 0;
+        int bowRef      = 0;
+        int crossbowRef = 0;
+        int spearRef    = 0;
+        int rodRef      = 0;
+        int shearsRef   = 0;
+        int shieldRef   = 0;
+        int flintRef    = 0;
         try
         {
-            bowRef    = new ItemStack(Items.BOW).getMaxDamage();
-            rodRef    = new ItemStack(Items.FISHING_ROD).getMaxDamage();
-            shearsRef = new ItemStack(Items.SHEARS).getMaxDamage();
-            shieldRef = new ItemStack(Items.SHIELD).getMaxDamage();
-            flintRef  = new ItemStack(Items.FLINT_AND_STEEL).getMaxDamage();
+            bowRef      = new ItemStack(Items.BOW).getMaxDamage();
+            crossbowRef = new ItemStack(Items.CROSSBOW).getMaxDamage();
+            spearRef    = new ItemStack(ModItems.spear).getMaxDamage();
+            rodRef      = new ItemStack(Items.FISHING_ROD).getMaxDamage();
+            shearsRef   = new ItemStack(Items.SHEARS).getMaxDamage();
+            shieldRef   = new ItemStack(Items.SHIELD).getMaxDamage();
+            flintRef    = new ItemStack(Items.FLINT_AND_STEEL).getMaxDamage();
         }
         catch (Exception e)
         {
@@ -275,6 +279,14 @@ public class ModEquipmentTypes
                 else if (item instanceof BowItem)
                 {
                     Compatibility.registerItemTierIfAbsent(item, durabilityBasedLevel(dummy, bowRef));
+                }
+                else if (item instanceof CrossbowItem)
+                {
+                    Compatibility.registerItemTierIfAbsent(item, durabilityBasedLevel(dummy, crossbowRef));
+                }
+                else if (item == ModItems.spear)
+                {
+                    Compatibility.registerItemTierIfAbsent(item, durabilityBasedLevel(dummy, spearRef));
                 }
                 else if (canPerformDefaultActions(dummy, ItemAbilities.DEFAULT_FISHING_ROD_ACTIONS))
                 {
